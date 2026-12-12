@@ -13,7 +13,7 @@ local function treesitter_check()
   end
 
   for _, parser in ipairs({ 'markdown', 'markdown_inline' }) do
-    local installed = #api.nvim_get_runtime_file('parser/' .. parser .. '.so', false)
+    local installed = #api.nvim_get_runtime_file('parser/' .. parser .. '.*', false)
     if installed == 0 then
       err('tree-sitter `' .. parser .. '` parser not found')
     else
